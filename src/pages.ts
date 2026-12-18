@@ -1,5 +1,5 @@
 // The six static entry points field-site owns (ADR 006): the hub at / and one landing page per engagement.
-// Direction 1's projects screen is the model, and its copy is kept where it still holds.
+// The design's projects screen is the model, and its copy is kept where it still holds.
 import { clientLogoSVG, clientMarkSVG, color, escapeHTML } from '@field-kit/design';
 import {
   BUILD_ORDER,

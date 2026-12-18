@@ -7,12 +7,12 @@ The front page of the field deployment portfolio, `field.drbee.me/`, and the lan
 - **`/`** lists twelve projects across five fictional clients. Project 07, the durable approval gate for Cotter & Key, is the one with a demo; its row and the button above the list lead to `/support/durable-approval-gate/`. The other eleven are planned, and they appear as plain rows with nothing to press.
 - **`/support/`, `/claims/`, `/plant/`, `/bank/` and `/scoping/`** each introduce one client's engagement and list its projects, saying which has a demo and which are planned.
 
-The hub uses the `field` identity chosen at G-DESIGN (direction 1): ink and paper with one red signal line, a vernier mark, and each client's own mark and colours below the hub bar. The look comes from the `@field-kit/design` package.
+The hub uses the `field` identity: ink and paper with one red signal line, a vernier mark, and each client's own mark and colours below the hub bar. The look comes from the `@field-kit/design` package.
 
 ## What's planned
 
 - The other eleven projects, one at a time, in the order the hub's scale shows: 07, 10, 12, 09, 06, 03, 08, 05, 04, 01, 02, 11. A project's row becomes a link when its demo exists.
-- Deployment. Nothing here is on a server. The pages go up only after the G-DEPLOY decision, together with project 07, and this repository holds no deployment configuration.
+- Deployment. Nothing here is on a server. The pages go up only when deployment is decided, together with project 07, and this repository holds no deployment configuration.
 
 ## Build it
 

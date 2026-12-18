@@ -9,7 +9,7 @@ export interface Engagement {
   slug: Slug;
   /** What the engagement covers, in a few words, for the eyebrow. */
   area: string;
-  /** One sentence about the client, from direction 1's brand board where it had one. */
+  /** One sentence about the client, from its brand board where it has one. */
   about: string;
   /** One or two sentences about the engagement. */
   scope: string;
@@ -66,7 +66,7 @@ export const ENGAGEMENTS: readonly Engagement[] = [
   },
 ];
 
-/** Amendment 1, section 6: one project at a time, in this order. */
+/** The portfolio's order: one project at a time, in this order. */
 export const BUILD_ORDER: readonly number[] = [7, 10, 12, 9, 6, 3, 8, 5, 4, 1, 2, 11];
 
 export const PROJECTS: readonly Project[] = [

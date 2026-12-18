@@ -1,5 +1,5 @@
-// "Demo · fictional client" on every page (team rule 14), at 1440x900 and 390x844. Each page needs a plate, styled by
-// @field-kit/design, that reads exactly that text (F1's <field-demo-label> may add labels after it), is rendered and
+// "Demo · fictional client" on every page, at 1440x900 and 390x844. Each page needs a plate, styled by
+// @field-kit/design, that reads exactly that text (field-kit's <field-demo-label> may add labels after it), is rendered and
 // not hidden, sits inside the viewport's width, and starts within the first screen, so a visitor sees it on arrival.
 // Exit 1 if any page misses it at either size.
 // Usage: node checks/plate.ts [--dist dir] [--json out.json]

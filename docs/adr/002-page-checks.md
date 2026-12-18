@@ -4,7 +4,7 @@ Status: proposed, on branch `slice/09-hub`.
 
 ## Context
 
-The portfolio's honesty rule says that a page claims only what a visitor can check, that every number agrees with every other, that anything which looks interactive works, and that every page carries "Demo · fictional client" (team rule 14). The pages must also be accessible and fast on a phone. A check that prints a failure and still exits 0 hides it, so each check here has to fail on a bad page, and a test has to show that it does.
+The portfolio's honesty rule says that a page claims only what a visitor can check, that every number agrees with every other, that anything which looks interactive works, and that every page carries "Demo · fictional client". The pages must also be accessible and fast on a phone. A check that prints a failure and still exits 0 hides it, so each check here has to fail on a bad page, and a test has to show that it does.
 
 ## Decision
 
