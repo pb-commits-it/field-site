@@ -14,7 +14,7 @@ ADR 006 of the platform architecture gives `field-site` six static entry points 
 - **Counted, not typed.** `src/data.ts` lists the clients, engagements and projects. Every count on a page ("Eleven other projects", "All 12 projects", "Both projects are planned") is computed from it, and the build stops if the demos change in a way the copy doesn't cover.
 - **Only working things look interactive.** Project 07's row and the button above the list link to its demo. Planned projects are plain rows with no link, button or hover state. The client names on the hub link to their engagement pages.
 - **Reproducible output.** Two builds give the same bytes; the build replaces only a folder that carries its own marker file.
-- **The design package, vendored.** The `@field-kit/design` files the pages use are byte-for-byte copies from field-kit commit `267b732f4dc82de7fb6e8013281abad5f9c4103b`, in `src/vendor/field-kit-design/`. `VENDORED.json` names the commit and each file's SHA-256, and a test fails if a copy changes or an unlisted file appears. The pages run the package's TypeScript sources directly, as they run their own, so a clone needs nothing beside it to build.
+- **The design package, vendored.** The `@field-kit/design` files the pages use are byte-for-byte copies from field-kit `main` at commit `4c93048830f04846f525746f1b6e765e60431bca`, in `src/vendor/field-kit-design/`. `VENDORED.json` names the commit and each file's SHA-256, and a test fails if a copy changes or an unlisted file appears. The pages run the package's TypeScript sources directly, as they run their own, so a clone needs nothing beside it to build.
 
 ## Consequences
 

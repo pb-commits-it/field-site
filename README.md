@@ -26,7 +26,7 @@ npm run preview   # serves dist/ at http://127.0.0.1:4173/
 
 In a preview of this repository alone, `/support/durable-approval-gate/` answers 404: project 07's pages come from the `durable-approval-gate` repository, and the two share one host only when deployed (ADR 006 of the platform architecture).
 
-`@field-kit/design` is vendored from field-kit at commit `267b732f4dc82de7fb6e8013281abad5f9c4103b`. The files the pages use (five stylesheets, the two fonts they set with their licence texts and `SOURCES.json`, and the package's TypeScript sources) are byte-for-byte copies in `src/vendor/field-kit-design/`. `VENDORED.json` there names the commit and each file's SHA-256, and `npm test` fails if a copy changes or a file appears that it doesn't list. To take a newer design, run `npm run vendor -- <field-kit repository> <commit>` and commit what it writes.
+`@field-kit/design` is vendored from field-kit `main` at commit `4c93048830f04846f525746f1b6e765e60431bca`. The files the pages use (five stylesheets, the two fonts they set with their licence texts and `SOURCES.json`, and the package's TypeScript sources) are byte-for-byte copies in `src/vendor/field-kit-design/`. `VENDORED.json` there names the commit and each file's SHA-256, and `npm test` fails if a copy changes or a file appears that it doesn't list. To take a newer design, run `npm run vendor -- <field-kit repository> <commit>` and commit what it writes.
 
 ## Check it
 
