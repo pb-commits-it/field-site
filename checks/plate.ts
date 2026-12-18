@@ -3,7 +3,7 @@
 // not hidden, sits inside the viewport's width, and starts within the first screen, so a visitor sees it on arrival.
 // Exit 1 if any page misses it at either size.
 // Usage: node checks/plate.ts [--dist dir] [--json out.json]
-import { PLATE_SELECTOR, PLATE_TEXT } from '@field-kit/design';
+import { PLATE_SELECTOR, PLATE_TEXT } from '../src/vendor/field-kit-design/src/index.ts';
 import { SIZES, openPage, pagePaths, parseArgs, run, withSite, writeJSON } from './lib.ts';
 
 run(async () => {

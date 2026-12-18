@@ -1,6 +1,6 @@
 // What the hub lists: five fictional clients, their engagements and twelve projects (amendment 1, sections 1 and 6;
 // routes from ADR 006). Every number a page prints is counted from these lists, never typed into the copy.
-import { CLIENT_NAMES, type ClientKey } from '@field-kit/design';
+import { CLIENT_NAMES, type ClientKey } from './vendor/field-kit-design/src/index.ts';
 
 export type Slug = 'support' | 'claims' | 'plant' | 'bank' | 'scoping';
 

@@ -4,9 +4,10 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fieldFaviconSVG } from '@field-kit/design';
+import { fieldFaviconSVG } from '../src/vendor/field-kit-design/src/index.ts';
 import { renderPage } from '../src/layout.ts';
 import { pages } from '../src/pages.ts';
+import { VENDOR_DIR } from './vendor-design.ts';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 /** Written into every build; the build only replaces a folder that holds it, so --out can't wipe anything else. */
@@ -16,7 +17,8 @@ export const FAMILIES = ['Instrument Sans', 'Martian Mono'] as const;
 /** Kit stylesheets, in cascade order, then this site's own. */
 const KIT_CSS = ['css/tokens.css', 'FONTS', 'css/base.css', 'css/plate.css', 'css/hub-bar.css'] as const;
 
-const kitFile = (rel: string): string => fileURLToPath(import.meta.resolve(`@field-kit/design/${rel}`));
+/** A file of the design package, from the copy vendored into this repository. */
+const kitFile = (rel: string): string => join(ROOT, VENDOR_DIR, rel);
 
 /** Comments out, indentation out, blank lines out. Nothing that could change a selector or a value. */
 const compact = (css: string): string =>

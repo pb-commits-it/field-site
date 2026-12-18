@@ -17,10 +17,8 @@
     "check:plate": "node checks/plate.ts",
     "check:claims": "node checks/claims.ts",
     "check:lighthouse": "node checks/lighthouse.ts",
-    "check": "npm run build && npm run typecheck && npm test && npm run check:claims && npm run check:plate && npm run check:axe && npm run check:overflow"
-  },
-  "dependencies": {
-    "@field-kit/design": "file:../field-kit-p07/packages/design"
+    "check": "npm run build && npm run typecheck && npm test && npm run check:claims && npm run check:plate && npm run check:axe && npm run check:overflow",
+    "vendor": "node scripts/vendor-design.ts"
   },
   "devDependencies": {
     "@types/jsdom": "21.1.7",

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import { after, before, test } from 'node:test';
 import { JSDOM } from 'jsdom';
-import { PLATE_TEXT, cssVars } from '@field-kit/design';
+import { PLATE_TEXT, cssVars } from '../src/vendor/field-kit-design/src/index.ts';
 import { MARKER, build } from '../scripts/build.ts';
 import { BUILD_ORDER, ENGAGEMENTS, PROJECTS, capitalise, clientName, countWord, pad, projectPath, projectsOf } from '../src/data.ts';
 import { engagementStatus } from '../src/pages.ts';

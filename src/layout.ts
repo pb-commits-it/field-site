@@ -1,5 +1,5 @@
 // The shell every page shares: head, the field hub bar (from @field-kit/design), main content and the footer.
-import { color, escapeHTML, fieldLogoSVG, hubBarHTML, plateHTML } from '@field-kit/design';
+import { color, escapeHTML, fieldLogoSVG, hubBarHTML, plateHTML } from './vendor/field-kit-design/src/index.ts';
 import { ENGAGEMENTS, PROJECTS, capitalise, clientName, countWord } from './data.ts';
 
 export interface Page {

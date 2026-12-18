@@ -7,7 +7,7 @@ The front page of the field deployment portfolio, `field.drbee.me/`, and the lan
 - **`/`** lists twelve projects across five fictional clients. Project 07, the durable approval gate for Cotter & Key, is the one with a demo; its row and the button above the list lead to `/support/durable-approval-gate/`. The other eleven are planned, and they appear as plain rows with nothing to press.
 - **`/support/`, `/claims/`, `/plant/`, `/bank/` and `/scoping/`** each introduce one client's engagement and list its projects, saying which has a demo and which are planned.
 
-The hub uses the `field` identity: ink and paper with one red signal line, a vernier mark, and each client's own mark and colours below the hub bar. The look comes from the `@field-kit/design` package.
+The hub uses the `field` identity: ink and paper with one red signal line, a vernier mark, and each client's own mark and colours below the hub bar. The look comes from field-kit's design package, `@field-kit/design`, vendored into this repository.
 
 ## What's planned
 
@@ -16,24 +16,23 @@ The hub uses the `field` identity: ink and paper with one red signal line, a ver
 
 ## Build it
 
-You need Node 24.8.0 (see `.node-version`). The design package comes from the `field-kit` repository by path for now:
+You need Node 24.8.0 (see `.node-version`). A clone builds on its own:
 
 ```sh
-(cd ../field-kit-p07/packages/design && npm ci)   # once: the design package's own tools
-npm ci                                            # links @field-kit/design and compiles it
-npm run build                                     # writes dist/
-npm run preview                                   # serves dist/ at http://127.0.0.1:4173/
+npm ci            # the build and check tools
+npm run build     # writes dist/
+npm run preview   # serves dist/ at http://127.0.0.1:4173/
 ```
 
 In a preview of this repository alone, `/support/durable-approval-gate/` answers 404: project 07's pages come from the `durable-approval-gate` repository, and the two share one host only when deployed (ADR 006 of the platform architecture).
 
-`@field-kit/design` is a path dependency (`file:../field-kit-p07/packages/design`) while neither repository is published. When the repositories exist it becomes a pinned dependency, a tagged release with its digest, because static releases pin what they build from.
+`@field-kit/design` is vendored from field-kit at commit `267b732f4dc82de7fb6e8013281abad5f9c4103b`. The files the pages use (five stylesheets, the two fonts they set with their licence texts and `SOURCES.json`, and the package's TypeScript sources) are byte-for-byte copies in `src/vendor/field-kit-design/`. `VENDORED.json` there names the commit and each file's SHA-256, and `npm test` fails if a copy changes or a file appears that it doesn't list. To take a newer design, run `npm run vendor -- <field-kit repository> <commit>` and commit what it writes.
 
 ## Check it
 
 | Command | What it checks | Fails when |
 |---|---|---|
-| `npm test` | The build's files, rows, counts and links; each check below against the real build and against a copy with one defect | any test fails |
+| `npm test` | The build's files, rows, counts and links; the vendored design files against `VENDORED.json`; each check below against the real build and against a copy with one defect | any test fails |
 | `npm run check:claims` | The honesty rule's claim words in page text and attributes, this README, `docs/` and test names | any appears (the agreed "to be measured" is allowed) |
 | `npm run check:plate` | "Demo · fictional client" on every page at 1440×900 and 390×844 | a page has no visible plate in its first screen |
 | `npm run check:axe` | axe-core, WCAG 2.0 to 2.2 A and AA plus best practice, on every page at both sizes | any violation, or undecided text contrast under 4.5:1 |
@@ -48,4 +47,4 @@ The pages are TypeScript functions that return HTML. `scripts/build.ts` runs the
 
 ## Licence
 
-The code is MIT-licensed (`LICENSE`). The fonts the pages use come from field-kit's design package and keep their own licence, the SIL Open Font License 1.1; the licence texts sit beside the fonts in that package's `fonts/licenses/` folder.
+The code is MIT-licensed (`LICENSE`). The fonts the pages use come from field-kit's design package and keep their own licence, the SIL Open Font License 1.1; the licence texts sit beside the fonts in `src/vendor/field-kit-design/fonts/licenses/`.

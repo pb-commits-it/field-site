@@ -14,10 +14,11 @@ ADR 006 of the platform architecture gives `field-site` six static entry points 
 - **Counted, not typed.** `src/data.ts` lists the clients, engagements and projects. Every count on a page ("Eleven other projects", "All 12 projects", "Both projects are planned") is computed from it, and the build stops if the demos change in a way the copy doesn't cover.
 - **Only working things look interactive.** Project 07's row and the button above the list link to its demo. Planned projects are plain rows with no link, button or hover state. The client names on the hub link to their engagement pages.
 - **Reproducible output.** Two builds give the same bytes; the build replaces only a folder that carries its own marker file.
-- **The design package by path for now.** `@field-kit/design` is a `file:` dependency on the `field-kit` worktree until the repositories exist, then a pinned release.
+- **The design package, vendored.** The `@field-kit/design` files the pages use are byte-for-byte copies from field-kit commit `267b732f4dc82de7fb6e8013281abad5f9c4103b`, in `src/vendor/field-kit-design/`. `VENDORED.json` names the commit and each file's SHA-256, and a test fails if a copy changes or an unlisted file appears. The pages run the package's TypeScript sources directly, as they run their own, so a clone needs nothing beside it to build.
 
 ## Consequences
 
 - Changing copy or a project's state means editing `src/data.ts` or `src/pages.ts` and rebuilding; there is no content system.
 - `/support/durable-approval-gate/` is served by project 07's repository, so a local preview of this one answers 404 there. The link test allows exactly that one path.
+- The design changes here only when someone runs `npm run vendor` against a field-kit commit and commits the copies; an edit to a copy fails `npm test`.
 - The local server serves files uncompressed, which makes the Lighthouse runs a slightly harder case than a host that compresses text.

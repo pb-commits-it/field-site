@@ -5,7 +5,7 @@
 // Usage: node checks/axe.ts [--dist dir] [--json out.json]
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { contrastRatio } from '@field-kit/design';
+import { contrastRatio } from '../src/vendor/field-kit-design/src/index.ts';
 import type { Page } from 'puppeteer-core';
 import { SIZES, openPage, pagePaths, parseArgs, run, withSite, writeJSON } from './lib.ts';
 
