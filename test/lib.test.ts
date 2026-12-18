@@ -37,7 +37,12 @@ function fakeBrowser(close: () => Promise<void>): { browser: Browser; killed: st
 
 describe('chromePath', () => {
   test('uses CHROME_PATH when it is set', () => {
-    assert.equal(chromePath({ CHROME_PATH: '/opt/chrome/chrome' }, []), '/opt/chrome/chrome');
+    assert.equal(chromePath({ CHROME_PATH: process.execPath }, []), process.execPath);
+  });
+  test('refuses a CHROME_PATH that does not exist, naming it, rather than trying the standard installs', () => {
+    assert.throws(() => chromePath({ CHROME_PATH: '/nonexistent/chrome' }, [process.execPath]), {
+      message: 'CHROME_PATH is /nonexistent/chrome, which does not exist',
+    });
   });
   test('takes the first standard install that exists when CHROME_PATH is not set', () => {
     assert.equal(chromePath({}, ['/nonexistent/chrome', process.execPath, '/nonexistent/chromium']), process.execPath);

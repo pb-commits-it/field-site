@@ -2,7 +2,7 @@
 // Lighthouse displays them, then the median run by performance score. Exit 1 if the median run misses a target
 // (LCP <= 2.5 s, CLS <= 0.1, TBT <= 200 ms) or a report wasn't Lighthouse's mobile default: mobile form factor with
 // simulated throttling. Usage: node checks/lhsummary.ts <dir> [--md]
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -106,7 +106,8 @@ export function summarise(dir: string, md = false): { ok: boolean; text: string 
   return { ok, text: out.join('\n') };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Compare real paths: import.meta.url has symlinks resolved, and argv[1] may not.
+if (process.argv[1] !== undefined && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dir = process.argv[2];
   try {
     if (!dir) throw new Error('usage: node checks/lhsummary.ts <dir> [--md]');

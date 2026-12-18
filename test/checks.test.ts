@@ -59,6 +59,30 @@ describe('browser checks when Chrome cannot start', () => {
       assert.match(r.stderr, /could not run: .*\/nonexistent/);
     });
   }
+  test('lighthouse exits 2 and says why', () => {
+    const r = spawnSync(process.execPath, [join('checks', 'lighthouse.ts'), '--dist', good, '--runs', '1', '--out', join(work, 'lighthouse')], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      env: { ...process.env, CHROME_PATH: '/nonexistent' },
+      timeout: 30_000,
+    });
+    assert.equal(r.signal, null, 'lighthouse was still running after 30 s');
+    assert.equal(r.status, 2, `${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, /could not run: .*\/nonexistent/);
+  });
+});
+
+describe('claims check as a module', () => {
+  test('importing it runs no scan: only `node checks/claims.ts` does', () => {
+    const url = new URL('../checks/claims.ts', import.meta.url).href;
+    const r = spawnSync(process.execPath, ['--input-type=module', '-e', `await import(${JSON.stringify(url)});`], {
+      cwd: work,
+      encoding: 'utf8',
+      timeout: 30_000,
+    });
+    assert.equal(r.status, 0, `${r.stdout}${r.stderr}`);
+    assert.equal(`${r.stdout}${r.stderr}`, '');
+  });
 });
 
 describe('axe check', () => {

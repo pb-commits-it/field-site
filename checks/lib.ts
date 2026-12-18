@@ -15,10 +15,14 @@ export const CHROME_CANDIDATES = [
   '/usr/bin/chromium-browser',
 ] as const;
 
-/** CHROME_PATH when it's set, else the first standard install that exists. With neither, throws and names every path tried. */
+/** CHROME_PATH when it's set, else the first standard install that exists. With neither, throws and names every path tried.
+ * A CHROME_PATH that doesn't exist throws too, so every browser check exits 2 the same way before it starts anything. */
 export function chromePath(env: NodeJS.ProcessEnv = process.env, candidates: readonly string[] = CHROME_CANDIDATES): string {
   const set = env['CHROME_PATH'];
-  if (set) return set;
+  if (set) {
+    if (!existsSync(set)) throw new Error(`CHROME_PATH is ${set}, which does not exist`);
+    return set;
+  }
   const found = candidates.find((p) => existsSync(p));
   if (!found) throw new Error(`no Chrome or Chromium at ${candidates.join(', ')}; set CHROME_PATH to one`);
   return found;

@@ -3,8 +3,9 @@
 // text or attributes, the README, docs/, or test names. "to be measured" is the agreed wording for a value that
 // doesn't exist yet and is allowed. Exit 1 on any hit.
 // Usage: node checks/claims.ts [--dist dir] [--root dir] [--json out.json]
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ROOT, pagePaths, parseArgs, run, writeJSON } from './lib.ts';
 
 export const CLAIM_WORDS = ['recorded', 'verified', 'live', 'measured'] as const;
@@ -48,23 +49,27 @@ const files = (dir: string, ext: string): string[] =>
       })
     : [];
 
-run(async () => {
-  const { dist, json, rest } = parseArgs();
-  const r = rest.indexOf('--root');
-  const root = r >= 0 ? (rest[r + 1] ?? ROOT) : ROOT;
-  const found: { where: string; hits: string[] }[] = [];
-  const scan = (where: string, text: string): void => {
-    const h = hits(text);
-    if (h.length) found.push({ where, hits: h });
-  };
-  const pages = pagePaths(dist);
-  for (const path of pages) scan(`page ${path}`, pageText(readFileSync(join(dist, path, 'index.html'), 'utf8')));
-  const docs = [join(root, 'README.md'), ...files(join(root, 'docs'), '.md')].filter(existsSync);
-  for (const f of docs) scan(relative(root, f), readFileSync(f, 'utf8'));
-  const tests = files(join(root, 'test'), '.ts');
-  for (const f of tests) for (const name of testNames(readFileSync(f, 'utf8'))) scan(`test name in ${relative(root, f)}`, name);
-  for (const f of found) console.log(`FAIL ${f.where}: ${f.hits.join(', ')}`);
-  console.log(`${pages.length} pages, ${docs.length} docs, test names in ${tests.length} files: ${found.length === 0 ? 'no claim words' : `${found.length} with claim words`}`);
-  writeJSON(json, { words: CLAIM_WORDS, allowed: 'to be measured', found });
-  return found.length === 0;
-});
+// Run as `node checks/claims.ts`, not when the tests import the helpers above.
+// Compare real paths: import.meta.url has symlinks resolved, and argv[1] may not.
+if (process.argv[1] !== undefined && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  run(async () => {
+    const { dist, json, rest } = parseArgs();
+    const r = rest.indexOf('--root');
+    const root = r >= 0 ? (rest[r + 1] ?? ROOT) : ROOT;
+    const found: { where: string; hits: string[] }[] = [];
+    const scan = (where: string, text: string): void => {
+      const h = hits(text);
+      if (h.length) found.push({ where, hits: h });
+    };
+    const pages = pagePaths(dist);
+    for (const path of pages) scan(`page ${path}`, pageText(readFileSync(join(dist, path, 'index.html'), 'utf8')));
+    const docs = [join(root, 'README.md'), ...files(join(root, 'docs'), '.md')].filter(existsSync);
+    for (const f of docs) scan(relative(root, f), readFileSync(f, 'utf8'));
+    const tests = files(join(root, 'test'), '.ts');
+    for (const f of tests) for (const name of testNames(readFileSync(f, 'utf8'))) scan(`test name in ${relative(root, f)}`, name);
+    for (const f of found) console.log(`FAIL ${f.where}: ${f.hits.join(', ')}`);
+    console.log(`${pages.length} pages, ${docs.length} docs, test names in ${tests.length} files: ${found.length === 0 ? 'no claim words' : `${found.length} with claim words`}`);
+    writeJSON(json, { words: CLAIM_WORDS, allowed: 'to be measured', found });
+    return found.length === 0;
+  });
+}
