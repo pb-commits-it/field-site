@@ -1,0 +1,83 @@
+{
+  "source": "field-kit",
+  "package": "@field-kit/design",
+  "commit": "4c93048830f04846f525746f1b6e765e60431bca",
+  "files": {
+    "packages/design/css/tokens.css": {
+      "to": "src/vendor/field-kit-design/css/tokens.css",
+      "sha256": "67508431063f7220b96685b5afbbf6ec84a2d0baf7901d99b77401c5b214b927"
+    },
+    "packages/design/css/fonts.css": {
+      "to": "src/vendor/field-kit-design/css/fonts.css",
+      "sha256": "2605fcd6eaf2933e4210098e8f83846ac02ed1e9ec71ca366cba77098f8d8cdd"
+    },
+    "packages/design/css/base.css": {
+      "to": "src/vendor/field-kit-design/css/base.css",
+      "sha256": "6dcac46163437af30562ce8308149c0b3502244b72d93987539551be071c04d6"
+    },
+    "packages/design/css/plate.css": {
+      "to": "src/vendor/field-kit-design/css/plate.css",
+      "sha256": "475a76766d72a835e00b8c140bb5c85416a57148e161bf7f1e123893a34b5904"
+    },
+    "packages/design/css/hub-bar.css": {
+      "to": "src/vendor/field-kit-design/css/hub-bar.css",
+      "sha256": "47e9b407b1e7377c0017f4abf3824ee26ddd3d47c5eb1334ce3b3cee873d3398"
+    },
+    "packages/design/fonts/SOURCES.json": {
+      "to": "src/vendor/field-kit-design/fonts/SOURCES.json",
+      "sha256": "6393bd80460b3d9b6300174056cbe883a28092d52656f6161666690f2a27ce23"
+    },
+    "packages/design/fonts/instrument-sans-var.woff2": {
+      "to": "src/vendor/field-kit-design/fonts/instrument-sans-var.woff2",
+      "sha256": "0a9f38d35bcc3e9474dea404a348036bad363587da68de3f9420481a988a2cdf"
+    },
+    "packages/design/fonts/martian-mono-var.woff2": {
+      "to": "src/vendor/field-kit-design/fonts/martian-mono-var.woff2",
+      "sha256": "386c3d64a79ebaf92ac171cb060a3f1845fbe5c411c55a1b606ff0851b515c0f"
+    },
+    "packages/design/fonts/licenses/instrument-sans-OFL.txt": {
+      "to": "src/vendor/field-kit-design/fonts/licenses/instrument-sans-OFL.txt",
+      "sha256": "3b289d434c03fcb46ec75bc9a5abceada1e99a6131ec7cec6c53439a10dbb12a"
+    },
+    "packages/design/fonts/licenses/martian-mono-OFL.txt": {
+      "to": "src/vendor/field-kit-design/fonts/licenses/martian-mono-OFL.txt",
+      "sha256": "8fcb875f09178699a745ce44e4f3a2132a4364e4637816a519cdc3625ba9fc3d"
+    },
+    "packages/design/src/index.ts": {
+      "to": "src/vendor/field-kit-design/src/index.ts",
+      "sha256": "fefb491364ef055843bba0e9d491eccd2810c73d5e06fa3d97543cdde1963071"
+    },
+    "packages/design/src/clients.ts": {
+      "to": "src/vendor/field-kit-design/src/clients.ts",
+      "sha256": "d7b7b67849b24d750866dc0c167773b24dcf67d33bbad459c1f019a7b05e8035"
+    },
+    "packages/design/src/contrast.ts": {
+      "to": "src/vendor/field-kit-design/src/contrast.ts",
+      "sha256": "95fb724bbb2e8b9e5bbd09883c58894b9b3f2089c49cc982017fac438f5ee8bf"
+    },
+    "packages/design/src/html.ts": {
+      "to": "src/vendor/field-kit-design/src/html.ts",
+      "sha256": "f321d4354bf2cdab929a846d21261d5ad633af499b405590044ec0d04699764b"
+    },
+    "packages/design/src/hub-bar.ts": {
+      "to": "src/vendor/field-kit-design/src/hub-bar.ts",
+      "sha256": "9dff61fa25e40479a23e42678417470a17f022be525a19dc9545f1f6c2e59536"
+    },
+    "packages/design/src/marks.ts": {
+      "to": "src/vendor/field-kit-design/src/marks.ts",
+      "sha256": "3327731a94e6d9e6a5278dace2ff3dc62d7617dcb03c98e489b98e77a52c0cbb"
+    },
+    "packages/design/src/plate.ts": {
+      "to": "src/vendor/field-kit-design/src/plate.ts",
+      "sha256": "27893c432aaafea4798b0f3cf67072b47ef1c1ecd0a8c47ce8240832743f9b1a"
+    },
+    "packages/design/src/tokens.ts": {
+      "to": "src/vendor/field-kit-design/src/tokens.ts",
+      "sha256": "00d5f86b1d921babc7a07944e06a85c188c6d0058c751ceb775fe3f170766be3"
+    },
+    "packages/design/src/wordmarks.ts": {
+      "to": "src/vendor/field-kit-design/src/wordmarks.ts",
+      "sha256": "939f08293f1c6a59f0d50c61e724c9db7abe85cbb7f71e0561a7c75a2009bae8"
+    }
+  }
+}

@@ -1,5 +1,12 @@
+node_modules/
+dist/
+.checks/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Guardrail tools (installed by scripts/setup-guardrail-tools.sh)
+.toolchain/
 .env
 .venv/
-.toolchain/
-node_modules/
 .build/
