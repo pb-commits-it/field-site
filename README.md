@@ -35,7 +35,7 @@ In a preview of this repository alone, `/support/durable-approval-gate/` answers
 | `npm run lint` | ESLint 10.17.0 with the recommended JavaScript and TypeScript rules, over everything but the build, the dependencies and the vendored design files | any rule fails |
 | `npm test` | The build's files, rows, counts and links; the vendored design files against `VENDORED.json`; each check below against the real build and against a copy with one defect | any test fails |
 | `npm run check:claims` | The honesty rule's claim words in page text and attributes, this README, `docs/` and test names | any appears (the agreed "to be measured" is allowed) |
-| `npm run check:plate` | "Demo · fictional client" on every page at 1440×900 and 390×844 | a page has no visible plate in its first screen |
+| `npm run check:plate` | "Demo · fictional client" on every page at 1440×900 and 390×844 | a page has no visible plate in its first screen, or any plate on it is reworded, hidden, wider than the screen or above the top of the page |
 | `npm run check:axe` | axe-core, WCAG 2.0 to 2.2 A and AA plus best practice, on every page at both sizes | any violation, or undecided text contrast under 4.5:1 |
 | `npm run check:overflow` | Every page at every width from 320 to 1920 px | the page scrolls sideways or text sits past the edge |
 | `npm run check:lighthouse` | Lighthouse on `/`, mobile form factor, default simulated throttling, five runs | the median run misses LCP 2.5 s, CLS 0.1 or TBT 200 ms |

@@ -129,6 +129,18 @@ describe('plate check', () => {
     assert.equal(r.status, 1, r.out);
     assert.match(r.out, /plate reads "Demo - fictional client"/);
   });
+  test('fails a page where one plate passes and another is hidden', () => {
+    const hidden = '<p class="fk-plate" role="note" style="visibility:hidden">Demo · fictional client</p>';
+    const r = check('plate', '--dist', variant('second-plate-hidden', intoMain(hidden)));
+    assert.equal(r.status, 1, r.out);
+    assert.match(r.out, /FAIL \/ 1440x900: 2 plate\(s\).*plate is hidden/);
+  });
+  test('fails a plate that sits above the top of the page', () => {
+    const above = '<p class="fk-plate" role="note" style="position:fixed;top:-60px;left:0">Demo · fictional client</p>';
+    const r = check('plate', '--dist', variant('plate-above', (h) => h.replace(PLATE, above)));
+    assert.equal(r.status, 1, r.out);
+    assert.match(r.out, /plate sits above the top of the page \(-60\)/);
+  });
   test('fails a page whose only plate is below the first screen', () => {
     const r = check('plate', '--dist', variant('footer-only', (h) => h.replace(PLATE, '')));
     assert.equal(r.status, 1, r.out);
