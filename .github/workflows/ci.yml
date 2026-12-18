@@ -176,6 +176,52 @@
           "run": "npm run build"
         }
       ]
+    },
+    "lighthouse": {
+      "runs-on": "ubuntu-22.04",
+      "permissions": {
+        "contents": "read"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "with": {
+            "fetch-depth": 0,
+            "persist-credentials": false,
+            "ref": "${{ github.event.pull_request.head.sha || github.sha }}"
+          }
+        },
+        {
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version-file": ".node-version"
+          }
+        },
+        {
+          "run": "test \"$(npm --version)\" = 11.6.0\nnpm ci --ignore-scripts --no-audit --no-fund"
+        },
+        {
+          "run": "npm run build"
+        },
+        {
+          "env": {
+            "CHROME_PATH": "/usr/bin/google-chrome"
+          },
+          "run": "node checks/lighthouse.ts --runs 5 --out \"$RUNNER_TEMP/lighthouse\""
+        },
+        {
+          "if": "always()",
+          "run": "if [ -f \"$RUNNER_TEMP/lighthouse/summary.md\" ]; then cat \"$RUNNER_TEMP/lighthouse/summary.md\" >> \"$GITHUB_STEP_SUMMARY\"; fi"
+        },
+        {
+          "if": "always()",
+          "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "with": {
+            "name": "lighthouse",
+            "path": "${{ runner.temp }}/lighthouse/"
+          }
+        }
+      ]
     }
   }
 }

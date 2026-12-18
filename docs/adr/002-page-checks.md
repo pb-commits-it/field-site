@@ -21,5 +21,6 @@ Five checks in `checks/`, each a Node script that serves a build from `127.0.0.1
 ## Consequences
 
 - Runs are kept serial to bound resource use: the checks run one at a time, each with at most one browser, and Lighthouse runs alone (`npm run check:lighthouse`, outside `npm run check`). `npm test` runs its files one at a time for the same reason.
+- Lighthouse also runs in hosted CI, as the `lighthouse` job in `.github/workflows/ci.yml`: on `ubuntu-22.04`, after `npm run build`, five runs with `CHROME_PATH=/usr/bin/google-chrome`, its JSON reports and `summary.md` kept as the job's `lighthouse` artifact even when it fails. The job is advisory: it is not one of the branch rules' required checks, so a miss shows on the pull request without blocking the merge. Scores quoted anywhere come only from that artifact, never typed in by hand; until a run exists, the targets stay "to be measured".
 - When a project gets a demo a visitor can check, the claim-words rule needs an allowance tied to that evidence; until then it allows none.
 - The checks use the Chrome or Chromium at `CHROME_PATH`, or else the first one at the standard macOS and Linux install paths. The server and the browser close on every way out of a check, so a check that can't start exits 2 at once rather than waiting.
