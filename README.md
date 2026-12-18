@@ -45,3 +45,7 @@ In a preview of this repository alone, `/support/durable-approval-gate/` answers
 ## How it's made
 
 The pages are TypeScript functions that return HTML. `scripts/build.ts` runs them with Node and writes plain files: each page carries its CSS inline, preloads the two fonts it sets, and ships no script. Every number a page prints is counted from `src/data.ts`. The reasons are in [`docs/adr/`](docs/adr/).
+
+## Licence
+
+The code is MIT-licensed (`LICENSE`). The fonts the pages use come from field-kit's design package and keep their own licence, the SIL Open Font License 1.1; the licence texts sit beside the fonts in that package's `fonts/licenses/` folder.
