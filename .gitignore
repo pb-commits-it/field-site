@@ -7,3 +7,6 @@ __pycache__/
 
 # Guardrail tools (installed by scripts/setup-guardrail-tools.sh)
 .toolchain/
+.env
+.venv/
+.build/
