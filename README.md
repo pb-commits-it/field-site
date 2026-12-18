@@ -1,0 +1,47 @@
+# field-site
+
+The front page of the field deployment portfolio, `field.drbee.me/`, and the landing pages of its five engagements. Every client on these pages is fictional, and every page says so with the plate "Demo · fictional client".
+
+## What the hub is
+
+- **`/`** lists twelve projects across five fictional clients. Project 07, the durable approval gate for Cotter & Key, is the one with a demo; its row and the button above the list lead to `/support/durable-approval-gate/`. The other eleven are planned, and they appear as plain rows with nothing to press.
+- **`/support/`, `/claims/`, `/plant/`, `/bank/` and `/scoping/`** each introduce one client's engagement and list its projects, saying which has a demo and which are planned.
+
+The hub uses the `field` identity chosen at G-DESIGN (direction 1): ink and paper with one red signal line, a vernier mark, and each client's own mark and colours below the hub bar. The look comes from the `@field-kit/design` package.
+
+## What's planned
+
+- The other eleven projects, one at a time, in the order the hub's scale shows: 07, 10, 12, 09, 06, 03, 08, 05, 04, 01, 02, 11. A project's row becomes a link when its demo exists.
+- Deployment. Nothing here is on a server. The pages go up only after the G-DEPLOY decision, together with project 07, and this repository holds no deployment configuration.
+
+## Build it
+
+You need Node 24.8.0 (see `.node-version`). The design package comes from the `field-kit` repository by path for now:
+
+```sh
+(cd ../field-kit-p07/packages/design && npm ci)   # once: the design package's own tools
+npm ci                                            # links @field-kit/design and compiles it
+npm run build                                     # writes dist/
+npm run preview                                   # serves dist/ at http://127.0.0.1:4173/
+```
+
+In a preview of this repository alone, `/support/durable-approval-gate/` answers 404: project 07's pages come from the `durable-approval-gate` repository, and the two share one host only when deployed (ADR 006 of the platform architecture).
+
+`@field-kit/design` is a path dependency (`file:../field-kit-p07/packages/design`) while neither repository is published. When the repositories exist it becomes a pinned dependency, a tagged release with its digest, because static releases pin what they build from.
+
+## Check it
+
+| Command | What it checks | Fails when |
+|---|---|---|
+| `npm test` | The build's files, rows, counts and links; each check below against the real build and against a copy with one defect | any test fails |
+| `npm run check:claims` | The honesty rule's claim words in page text and attributes, this README, `docs/` and test names | any appears (the agreed "to be measured" is allowed) |
+| `npm run check:plate` | "Demo · fictional client" on every page at 1440×900 and 390×844 | a page has no visible plate in its first screen |
+| `npm run check:axe` | axe-core, WCAG 2.0 to 2.2 A and AA plus best practice, on every page at both sizes | any violation, or undecided text contrast under 4.5:1 |
+| `npm run check:overflow` | Every page at every width from 320 to 1920 px | the page scrolls sideways or text sits past the edge |
+| `npm run check:lighthouse` | Lighthouse on `/`, mobile form factor, default simulated throttling, five runs | the median run misses LCP 2.5 s, CLS 0.1 or TBT 200 ms |
+
+`npm run check` builds, typechecks and runs everything but Lighthouse, one check after another. Run Lighthouse on its own, with nothing else using the machine. Every check exits 0 when the pages pass, 1 when one fails and 2 when it couldn't run, and serves the build from `127.0.0.1` only. The browser checks use the Chrome installed at `/Applications/Google Chrome.app`; set `CHROME_PATH` to use another.
+
+## How it's made
+
+The pages are TypeScript functions that return HTML. `scripts/build.ts` runs them with Node and writes plain files: each page carries its CSS inline, preloads the two fonts it sets, and ships no script. Every number a page prints is counted from `src/data.ts`. The reasons are in [`docs/adr/`](docs/adr/).
