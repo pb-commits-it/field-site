@@ -1,5 +1,5 @@
-// What the hub lists: five fictional clients, their engagements and twelve projects (amendment 1, sections 1 and 6;
-// routes from ADR 006). Every number a page prints is counted from these lists, never typed into the copy.
+// What the hub lists: five fictional clients, their engagements and twelve projects, at the routes ADR 006 of the
+// platform architecture gives them. Every number a page prints is counted from these lists, never typed into the copy.
 import { CLIENT_NAMES, type ClientKey } from './vendor/field-kit-design/src/index.ts';
 
 export type Slug = 'support' | 'claims' | 'plant' | 'bank' | 'scoping';
@@ -19,7 +19,7 @@ export interface Project {
   no: number;
   title: string;
   client: ClientKey;
-  /** Working repository name (amendment 1, section 3). */
+  /** Working repository name. */
   repo: string;
   /** `demo`: a working demo this hub links to. `planned`: not built yet; a plain row with no link. */
   status: 'demo' | 'planned';

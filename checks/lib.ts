@@ -9,7 +9,7 @@ import { serve } from '../scripts/serve.ts';
 export const CHROME = process.env['CHROME_PATH'] ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 export const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
-/** The two sizes the brief names for page checks: a laptop and a phone. */
+/** The two sizes every page check uses: a laptop and a phone. */
 export const SIZES = [
   { name: '1440x900', width: 1440, height: 900, mobile: false },
   { name: '390x844', width: 390, height: 844, mobile: true },
