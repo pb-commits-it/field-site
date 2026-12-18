@@ -17,7 +17,10 @@ const decode = (s: string): string => s.replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi,
 /** What a visitor or a screen reader can meet in a page: text, and the attributes that are read out or shown. */
 export function pageText(html: string): string {
   const body = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
-  const attrs = [...body.matchAll(/\s(?:alt|title|aria-label|aria-description|placeholder|content|value)\s*=\s*"([^"]*)"/gi)].map((m) => m[1] ?? '');
+  // HTML allows a value in double quotes, in single quotes or, without spaces or quotes, bare.
+  const attrs = [
+    ...body.matchAll(/\s(?:alt|title|aria-label|aria-description|placeholder|content|value)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/gi),
+  ].map((m) => m[1] ?? m[2] ?? m[3] ?? '');
   const text = body.replace(/<[^>]+>/g, ' '); // the title's text included
   return decode([text, ...attrs].join('\n'));
 }

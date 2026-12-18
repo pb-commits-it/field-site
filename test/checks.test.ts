@@ -161,6 +161,11 @@ describe('claim-words check', () => {
     const r = check('claims', '--dist', variant('claim-attr', intoMain('<span aria-label="Verified ledger">x</span>')));
     assert.equal(r.status, 1, r.out);
   });
+  test('fails a claim word in a single-quoted attribute', () => {
+    const r = check('claims', '--dist', variant('claim-attr-single', intoMain("<span aria-label='Verified ledger'>x</span>")));
+    assert.equal(r.status, 1, r.out);
+    assert.match(r.out, /Verified ledger/);
+  });
   test('fails a claim word in the README or in a test name, and allows "to be measured"', () => {
     const root = join(work, 'root');
     mkdirSync(join(root, 'test'), { recursive: true });
@@ -180,6 +185,9 @@ describe('claim-words check', () => {
     assert.equal(hits(pageText('<title>Live</title>')).length, 1);
     assert.equal(hits(pageText('<img alt="measured run">')).length, 1);
     assert.equal(hits(pageText('<p>&#76;ive</p>')).length, 1);
+    assert.equal(hits(pageText("<span aria-label='Verified ledger'>x</span>")).length, 1);
+    assert.equal(hits(pageText('<img src=a.png alt=measured>')).length, 1);
+    assert.equal(hits(pageText(`<img alt="the team's ledger" title='a "live" run'>`)).length, 1);
     assert.deepEqual(testNames("test('a', () => {}); describe(\"b\", () => {}); it(`c`, () => {});"), ['a', 'b', 'c']);
   });
 });
