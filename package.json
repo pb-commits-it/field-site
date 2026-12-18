@@ -1,0 +1,29 @@
+{
+  "name": "field-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The field hub: the portfolio's front page and its five engagement pages, prerendered as static HTML.",
+  "type": "module",
+  "engines": {
+    "node": "24.8.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "preview": "node scripts/preview.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@field-kit/design": "file:../field-kit-p07/packages/design"
+  },
+  "devDependencies": {
+    "@types/jsdom": "21.1.7",
+    "@types/node": "24.10.1",
+    "axe-core": "4.14.1",
+    "chrome-launcher": "1.2.3",
+    "jsdom": "26.1.0",
+    "lighthouse": "13.8.0",
+    "puppeteer-core": "26.1.0",
+    "typescript": "5.9.3"
+  }
+}
