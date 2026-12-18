@@ -19,9 +19,9 @@ The hub uses the `field` identity: ink and paper with one red signal line, a ver
 You need Node 24.8.0 (see `.node-version`). A clone builds on its own:
 
 ```sh
-npm ci            # the build and check tools
-npm run build     # writes dist/
-npm run preview   # serves dist/ at http://127.0.0.1:4173/
+npm ci --ignore-scripts   # the build and check tools, without running install scripts
+npm run build             # writes dist/
+npm run preview           # serves dist/ at http://127.0.0.1:4173/
 ```
 
 In a preview of this repository alone, `/support/durable-approval-gate/` answers 404: project 07's pages come from the `durable-approval-gate` repository, and the two share one host only when deployed (ADR 006 of the platform architecture).
