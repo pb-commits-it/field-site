@@ -71,6 +71,18 @@ describe('browser checks when Chrome cannot start', () => {
     assert.match(r.stderr, /could not run: .*\/nonexistent/);
   });
 });
+
+describe('claims check as a module', () => {
+  test('importing it runs no scan: only `node checks/claims.ts` does', () => {
+    const url = new URL('../checks/claims.ts', import.meta.url).href;
+    const r = spawnSync(process.execPath, ['--input-type=module', '-e', `await import(${JSON.stringify(url)});`], {
+      cwd: work,
+      encoding: 'utf8',
+      timeout: 30_000,
+    });
+    assert.equal(r.status, 0, `${r.stdout}${r.stderr}`);
+    assert.equal(`${r.stdout}${r.stderr}`, '');
+  });
 });
 
 describe('axe check', () => {
