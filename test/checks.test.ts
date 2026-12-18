@@ -59,6 +59,18 @@ describe('browser checks when Chrome cannot start', () => {
       assert.match(r.stderr, /could not run: .*\/nonexistent/);
     });
   }
+  test('lighthouse exits 2 and says why', () => {
+    const r = spawnSync(process.execPath, [join('checks', 'lighthouse.ts'), '--dist', good, '--runs', '1', '--out', join(work, 'lighthouse')], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      env: { ...process.env, CHROME_PATH: '/nonexistent' },
+      timeout: 30_000,
+    });
+    assert.equal(r.signal, null, 'lighthouse was still running after 30 s');
+    assert.equal(r.status, 2, `${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, /could not run: .*\/nonexistent/);
+  });
+});
 });
 
 describe('axe check', () => {
