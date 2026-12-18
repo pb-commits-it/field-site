@@ -4,7 +4,7 @@
 // Usage: node scripts/vendor-design.ts <field-kit git repository> <commit>
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,7 +65,8 @@ export function vendor(kit: string, commit: string): Vendored {
   return record;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Compare real paths: import.meta.url has symlinks resolved, and argv[1] may not.
+if (process.argv[1] !== undefined && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [kit, commit] = process.argv.slice(2);
   if (!kit || !commit) {
     console.error('usage: node scripts/vendor-design.ts <field-kit git repository> <commit>');

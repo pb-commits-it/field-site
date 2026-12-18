@@ -1,7 +1,7 @@
 // Builds the six static pages into dist/ (or --out <dir>): HTML with the CSS inlined, the two fonts the pages set,
 // and the favicon. Node is the build tool only; nothing here runs on the server, and the pages ship no script.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fieldFaviconSVG } from '../src/vendor/field-kit-design/src/index.ts';
@@ -73,7 +73,8 @@ export function build(outDir: string): Built[] {
   return built.sort((a, b) => a.file.localeCompare(b.file));
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Compare real paths: import.meta.url has symlinks resolved, and argv[1] may not.
+if (process.argv[1] !== undefined && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const i = process.argv.indexOf('--out');
   const out = i > 0 ? process.argv[i + 1] : join(ROOT, 'dist');
   if (!out) throw new Error('--out needs a folder');

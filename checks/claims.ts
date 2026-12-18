@@ -3,7 +3,7 @@
 // text or attributes, the README, docs/, or test names. "to be measured" is the agreed wording for a value that
 // doesn't exist yet and is allowed. Exit 1 on any hit.
 // Usage: node checks/claims.ts [--dist dir] [--root dir] [--json out.json]
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT, pagePaths, parseArgs, run, writeJSON } from './lib.ts';
@@ -50,7 +50,8 @@ const files = (dir: string, ext: string): string[] =>
     : [];
 
 // Run as `node checks/claims.ts`, not when the tests import the helpers above.
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Compare real paths: import.meta.url has symlinks resolved, and argv[1] may not.
+if (process.argv[1] !== undefined && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   run(async () => {
     const { dist, json, rest } = parseArgs();
     const r = rest.indexOf('--root');
