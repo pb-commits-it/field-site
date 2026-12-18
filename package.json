@@ -11,7 +11,13 @@
     "build": "node scripts/build.ts",
     "preview": "node scripts/preview.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\""
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "check:axe": "node checks/axe.ts",
+    "check:overflow": "node checks/overflow.ts",
+    "check:plate": "node checks/plate.ts",
+    "check:claims": "node checks/claims.ts",
+    "check:lighthouse": "node checks/lighthouse.ts",
+    "check": "npm run build && npm run typecheck && npm test && npm run check:claims && npm run check:plate && npm run check:axe && npm run check:overflow"
   },
   "dependencies": {
     "@field-kit/design": "file:../field-kit-p07/packages/design"
