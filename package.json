@@ -10,6 +10,7 @@
   "scripts": {
     "build": "node scripts/build.ts",
     "preview": "node scripts/preview.ts",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\"",
     "check:axe": "node checks/axe.ts",
@@ -17,17 +18,20 @@
     "check:plate": "node checks/plate.ts",
     "check:claims": "node checks/claims.ts",
     "check:lighthouse": "node checks/lighthouse.ts",
-    "check": "npm run build && npm run typecheck && npm test && npm run check:claims && npm run check:plate && npm run check:axe && npm run check:overflow",
+    "check": "npm run build && npm run lint && npm run typecheck && npm test && npm run check:claims && npm run check:plate && npm run check:axe && npm run check:overflow",
     "vendor": "node scripts/vendor-design.ts"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@types/jsdom": "21.1.7",
     "@types/node": "24.10.1",
     "axe-core": "4.14.1",
     "chrome-launcher": "1.2.3",
+    "eslint": "10.17.0",
     "jsdom": "26.1.0",
     "lighthouse": "13.8.0",
     "puppeteer-core": "26.1.0",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
   }
 }

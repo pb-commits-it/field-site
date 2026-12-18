@@ -1,7 +1,7 @@
 // Builds the six static pages into dist/ (or --out <dir>): HTML with the CSS inlined, the two fonts the pages set,
 // and the favicon. Node is the build tool only; nothing here runs on the server, and the pages ship no script.
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fieldFaviconSVG } from '../src/vendor/field-kit-design/src/index.ts';

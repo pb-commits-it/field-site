@@ -32,6 +32,7 @@ In a preview of this repository alone, `/support/durable-approval-gate/` answers
 
 | Command | What it checks | Fails when |
 |---|---|---|
+| `npm run lint` | ESLint 10.17.0 with the recommended JavaScript and TypeScript rules, over everything but the build, the dependencies and the vendored design files | any rule fails |
 | `npm test` | The build's files, rows, counts and links; the vendored design files against `VENDORED.json`; each check below against the real build and against a copy with one defect | any test fails |
 | `npm run check:claims` | The honesty rule's claim words in page text and attributes, this README, `docs/` and test names | any appears (the agreed "to be measured" is allowed) |
 | `npm run check:plate` | "Demo · fictional client" on every page at 1440×900 and 390×844 | a page has no visible plate in its first screen |
@@ -39,7 +40,7 @@ In a preview of this repository alone, `/support/durable-approval-gate/` answers
 | `npm run check:overflow` | Every page at every width from 320 to 1920 px | the page scrolls sideways or text sits past the edge |
 | `npm run check:lighthouse` | Lighthouse on `/`, mobile form factor, default simulated throttling, five runs | the median run misses LCP 2.5 s, CLS 0.1 or TBT 200 ms |
 
-`npm run check` builds, typechecks and runs everything but Lighthouse, one check after another. Run Lighthouse on its own, with nothing else using the machine. Every check exits 0 when the pages pass, 1 when one fails and 2 when it couldn't run, and serves the build from `127.0.0.1` only. The browser checks use the Chrome or Chromium at `CHROME_PATH`, or else the first one installed at the standard macOS and Linux paths listed in `checks/lib.ts`. When there is none, or Chrome can't start, they exit 2 and say why.
+`npm run check` builds, lints, typechecks and runs everything but Lighthouse, one check after another. Run Lighthouse on its own, with nothing else using the machine. Every check exits 0 when the pages pass, 1 when one fails and 2 when it couldn't run, and serves the build from `127.0.0.1` only. The browser checks use the Chrome or Chromium at `CHROME_PATH`, or else the first one installed at the standard macOS and Linux paths listed in `checks/lib.ts`. When there is none, or Chrome can't start, they exit 2 and say why.
 
 ## How it's made
 
