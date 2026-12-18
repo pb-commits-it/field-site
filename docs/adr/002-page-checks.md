@@ -22,4 +22,4 @@ Five checks in `checks/`, each a Node script that serves a build from `127.0.0.1
 
 - Runs are kept serial to bound resource use: the checks run one at a time, each with at most one browser, and Lighthouse runs alone (`npm run check:lighthouse`, outside `npm run check`). `npm test` runs its files one at a time for the same reason.
 - When a project gets a demo a visitor can check, the claim-words rule needs an allowance tied to that evidence; until then it allows none.
-- The checks use the installed Chrome; `CHROME_PATH` points them at another.
+- The checks use the Chrome or Chromium at `CHROME_PATH`, or else the first one at the standard macOS and Linux install paths. The server and the browser close on every way out of a check, so a check that can't start exits 2 at once rather than waiting.

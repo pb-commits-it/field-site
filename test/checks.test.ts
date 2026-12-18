@@ -43,6 +43,24 @@ function check(script: string, ...args: string[]): { status: number | null; out:
   return { status: r.status, out: `${r.stdout}${r.stderr}` };
 }
 
+describe('browser checks when Chrome cannot start', () => {
+  // Each must report that it couldn't run and exit 2 at once, not wait on its open server. Exiting takes well under a
+  // second; the 30 s timeout only turns a regression into a failure instead of a stuck npm test.
+  for (const script of ['axe', 'overflow', 'plate']) {
+    test(`${script} exits 2 and says why`, () => {
+      const r = spawnSync(process.execPath, [join('checks', `${script}.ts`), '--dist', good], {
+        cwd: ROOT,
+        encoding: 'utf8',
+        env: { ...process.env, CHROME_PATH: '/nonexistent' },
+        timeout: 30_000,
+      });
+      assert.equal(r.signal, null, `${script} was still running after 30 s`);
+      assert.equal(r.status, 2, `${r.stdout}${r.stderr}`);
+      assert.match(r.stderr, /could not run: .*\/nonexistent/);
+    });
+  }
+});
+
 describe('axe check', () => {
   test('passes the real build: no violations on any page at either size', () => {
     const r = check('axe', '--dist', good);

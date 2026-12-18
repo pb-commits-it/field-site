@@ -39,7 +39,7 @@ In a preview of this repository alone, `/support/durable-approval-gate/` answers
 | `npm run check:overflow` | Every page at every width from 320 to 1920 px | the page scrolls sideways or text sits past the edge |
 | `npm run check:lighthouse` | Lighthouse on `/`, mobile form factor, default simulated throttling, five runs | the median run misses LCP 2.5 s, CLS 0.1 or TBT 200 ms |
 
-`npm run check` builds, typechecks and runs everything but Lighthouse, one check after another. Run Lighthouse on its own, with nothing else using the machine. Every check exits 0 when the pages pass, 1 when one fails and 2 when it couldn't run, and serves the build from `127.0.0.1` only. The browser checks use the Chrome installed at `/Applications/Google Chrome.app`; set `CHROME_PATH` to use another.
+`npm run check` builds, typechecks and runs everything but Lighthouse, one check after another. Run Lighthouse on its own, with nothing else using the machine. Every check exits 0 when the pages pass, 1 when one fails and 2 when it couldn't run, and serves the build from `127.0.0.1` only. The browser checks use the Chrome or Chromium at `CHROME_PATH`, or else the first one installed at the standard macOS and Linux paths listed in `checks/lib.ts`. When there is none, or Chrome can't start, they exit 2 and say why.
 
 ## How it's made
 

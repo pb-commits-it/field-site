@@ -1,12 +1,28 @@
 // Shared by the checks: arguments, the list of pages in a build, the loopback server and one headless Chrome.
 // Checks run one at a time and each opens at most one browser, to keep resource use low.
-import { readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer, { type Browser, type Page } from 'puppeteer-core';
 import { serve } from '../scripts/serve.ts';
 
-export const CHROME = process.env['CHROME_PATH'] ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+/** Where Chrome or Chromium is installed as standard on macOS and Linux, tried in this order when CHROME_PATH isn't set. */
+export const CHROME_CANDIDATES = [
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+] as const;
+
+/** CHROME_PATH when it's set, else the first standard install that exists. With neither, throws and names every path tried. */
+export function chromePath(env: NodeJS.ProcessEnv = process.env, candidates: readonly string[] = CHROME_CANDIDATES): string {
+  const set = env['CHROME_PATH'];
+  if (set) return set;
+  const found = candidates.find((p) => existsSync(p));
+  if (!found) throw new Error(`no Chrome or Chromium at ${candidates.join(', ')}; set CHROME_PATH to one`);
+  return found;
+}
 export const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
 /** The two sizes every page check uses: a laptop and a phone. */
@@ -45,13 +61,40 @@ export function pagePaths(dist: string): string[] {
   return out.sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b)));
 }
 
-export async function withSite<T>(dist: string, fn: (base: string, browser: Browser) => Promise<T>): Promise<T> {
-  const site = await serve(dist);
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--hide-scrollbars'] });
+/** One headless Chrome for the page checks. */
+export function launchChrome(): Promise<Browser> {
+  return puppeteer.launch({ executablePath: chromePath(), headless: true, args: ['--hide-scrollbars'] });
+}
+
+/** Closes Chrome. If it won't close, kills its process, so no browser outlives the check, and says so. */
+async function closeBrowser(browser: Browser): Promise<void> {
   try {
-    return await fn(site.url, browser);
-  } finally {
     await browser.close();
+  } catch (err) {
+    browser.process()?.kill('SIGKILL');
+    console.error(`Chrome didn't close (${err instanceof Error ? err.message : String(err)}); killed it`);
+  }
+}
+
+/**
+ * Serves a build on 127.0.0.1 and opens one Chrome for fn. The server closes on every path: when Chrome can't start,
+ * when fn throws and when Chrome won't close. An open server would keep Node running, so a check that can't start
+ * would wait forever instead of exiting 2.
+ */
+export async function withSite<T>(
+  dist: string,
+  fn: (base: string, browser: Browser) => Promise<T>,
+  launch: () => Promise<Browser> = launchChrome,
+): Promise<T> {
+  const site = await serve(dist);
+  try {
+    const browser = await launch();
+    try {
+      return await fn(site.url, browser);
+    } finally {
+      await closeBrowser(browser);
+    }
+  } finally {
     await site.close();
   }
 }

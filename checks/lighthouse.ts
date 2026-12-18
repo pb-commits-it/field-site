@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 import * as chromeLauncher from 'chrome-launcher';
 import lighthouse from 'lighthouse';
 import { serve } from '../scripts/serve.ts';
-import { CHROME, ROOT, parseArgs, run } from './lib.ts';
+import { ROOT, chromePath, parseArgs, run } from './lib.ts';
 import { summarise } from './lhsummary.ts';
 
 const opt = (rest: string[], name: string): string | undefined => {
@@ -24,10 +24,11 @@ run(async () => {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   const name = path === '/' ? 'hub' : path.replaceAll('/', '');
+  const chromeAt = chromePath();
   const site = await serve(dist);
   try {
     for (let i = 1; i <= runs; i++) {
-      const chrome = await chromeLauncher.launch({ chromePath: CHROME, chromeFlags: ['--headless=new'] });
+      const chrome = await chromeLauncher.launch({ chromePath: chromeAt, chromeFlags: ['--headless=new'] });
       try {
         const result = await lighthouse(`${site.url}${path}`, {
           port: chrome.port,
